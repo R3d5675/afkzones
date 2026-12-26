@@ -9,10 +9,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: unzip -o AFKZone.zip && unzip -o Crates.zip
+      - run: unzip -o AFKZone.zip && unzip -o CratesKeys.zip
       - run: mvn -B package -f AFKZone/pom.xml && mvn -B package -f Crates/pom.xml
       - uses: actions/upload-artifact@v4
         with:
           name: plugins
           path: "*/target/*.jar"
-        
